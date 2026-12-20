@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="auth-pending">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon compte | RihlaCar</title>
+  <link rel="stylesheet" href="../css/auth.css">
+  <script src="../js/utils/storage.js"></script>
+  <script src="../js/utils/validation.js"></script>
+  <script src="../js/config/config.js"></script>
+  <script src="../js/auth/auth.js"></script>
+  <script src="../js/auth/guard.js" data-require="auth"></script>
+</head>
+<body>
+  <main class="account-page">
+    <div class="account-top">
+      <div>
+        <p class="role-pill" id="role-label"></p>
+        <h1 id="account-name"></h1>
+        <p class="lede" id="profile-email"></p>
+      </div>
+      <div class="top-actions">
+        <a href="../index.html">Site</a>
+        <a id="admin-link" href="dashboard.html" hidden>Tableau de bord</a>
+        <button type="button" data-logout>Déconnexion</button>
+      </div>
+    </div>
+    <p class="flash" id="flash" hidden></p>
+    <div class="account-grid">
+      <section class="account-card">
+        <h2>Profil</h2>
+        <p class="lede">Le rôle du compte reste fixé. Un client ne peut pas devenir administrateur.</p>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <p class="form-saved" id="form-saved" hidden>Profil enregistré.</p>
+        <form id="profile-form">
+          <label>Nom<input name="name" type="text" required></label>
+          <label>Téléphone<input name="phone" type="tel"></label>
+          <button class="primary-button" type="submit">Enregistrer</button>
+        </form>
+      </section>
+      <section class="account-card">
+        <h2>Autorisations</h2>
+        <p class="lede">Voici ce que ce compte peut faire.</p>
+        <ul class="perm-list" id="permission-list"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="../js/auth/logout.js"></script>
+  <script src="../js/auth/account.js"></script>
+</body>
+</html>

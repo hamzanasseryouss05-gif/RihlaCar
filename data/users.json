@@ -1,0 +1,18 @@
+[
+  {
+    "id": "usr-admin",
+    "name": "Admin Rihla",
+    "email": "admin@rihlacar.com",
+    "phone": "",
+    "role": "admin",
+    "passwordHash": "f00ccde550924256797209bb0794da2331e7019684198df96dbe7f9e36257876"
+  },
+  {
+    "id": "usr-client",
+    "name": "Client Démo",
+    "email": "client@rihlacar.com",
+    "phone": "0600000000",
+    "role": "customer",
+    "passwordHash": "991655c177c90007122e1c3c50ace3c17c18f491cad71ef838cd68fff8e93483"
+  }
+]

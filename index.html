@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6fc">
+  <meta name="description" content="Découvrez les voitures de location RihlaCar et préparez votre réservation.">
+  <title>RihlaCar | Accueil</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var loader = document.createElement('script');
+      loader.src = 'https://carimagesapi.com/assets/js/carimages-v2.js';
+      loader.setAttribute('data-api-key', 'ci_fbcd7c4168e94b8d53e4da3630bb52308d211f030cdefee65b78fd62');
+      loader.async = true;
+      document.head.appendChild(loader);
+    })();
+  </script>
+  <script src="js/utils/storage.js" defer></script>
+  <script src="js/config/config.js" defer></script>
+  <script src="js/auth/auth.js" defer></script>
+  <script src="js/auth/logout.js" defer></script>
+  <script src="js/auth/header.js" defer></script>
+  <script src="js/fleet.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="hero-shape" clipPathUnits="objectBoundingBox">
+        <path d="M .09 .66 C .17 .39 .47 .08 .73 .035 C .96 -.005 1.035 .16 .94 .39 C .84 .64 .53 .94 .28 .97 C .08 1 -.01 .87 .09 .66 Z"/>
+      </clipPath>
+      <symbol id="wheel" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="16.5" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="20" cy="20" r="4.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M4 17 L15.5 19 M36 17 L24.5 19 M18 24 L16 36 M22 24 L24 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="car-profile" viewBox="0 0 240 100">
+        <path d="M17 64 24 48 65 40 91 18 Q100 12 115 12 H153 Q169 13 184 29 L198 42 216 47 Q226 50 228 65 L225 73 H16 Z" fill="currentColor" opacity=".9"/>
+        <path d="M75 39 97 21 Q103 18 115 18 H150 Q162 19 174 32 L182 40 Z" fill="#24134d" opacity=".8"/>
+        <path d="M124 18 122 40 M22 54 41 51 M198 49 215 53" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <path d="M19 72 H225" stroke="#291555" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#24134d" stroke="#fff" stroke-width="3"><circle cx="61" cy="72" r="15"/><circle cx="183" cy="72" r="15"/></g>
+        <g fill="#d7c9fa"><circle cx="61" cy="72" r="6"/><circle cx="183" cy="72" r="6"/></g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="RihlaCar, accueil">
+        <span class="brand-icon"><svg aria-hidden="true"><use href="#wheel"/></svg></span>
+        <span class="brand-text"><strong>RihlaCar</strong><small>LOCATION AUTO</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a class="active" href="index.html" aria-current="page">Accueil</a>
+        <a href="#vehicles">Véhicules</a>
+        <a href="#how-it-works">Comment ça marche</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="reserve-link" href="#vehicles">Réserver</a>
+      <div class="header-auth" id="header-auth">
+        <a class="login-link" href="login.html">Connexion</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> Location de voitures</div>
+          <h1 id="hero-title">Votre route,<br>votre <span>RihlaCar</span></h1>
+          <p>Pour une escapade ou un déplacement, choisissez une voiture et préparez votre prochaine réservation.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#vehicles">Découvrir les véhicules <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-button" href="#how-it-works">Comment ça marche <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-word">RIHLA<br>CAR</span>
+          <div class="art-glow"></div>
+          <div class="orbit"></div>
+          <div class="photo-frame">
+            <img src="assets/images/cars/hero-car.jpg" alt="" fetchpriority="high">
+          </div>
+          <span class="orbit-dot dot-purple"></span>
+          <span class="orbit-dot dot-cyan"></span>
+          <span class="art-index" dir="ltr"><b>01</b><i></i>RIHLA</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="trip-planner" aria-labelledby="planner-title">
+      <div class="features-inner">
+        <div class="planner-panel">
+          <div class="planner-heading"><span class="eyebrow"><span class="eyebrow-line"></span> Votre trajet</span><h2 id="planner-title">Préparez votre réservation</h2></div>
+          <form class="planner-form" id="planner-form">
+            <label>Voiture<select id="planner-vehicle" required><option value="">Choisir une voiture</option></select></label>
+            <label>Départ<input type="date" id="planner-start" required></label>
+            <label>Retour<input type="date" id="planner-end" required></label>
+            <button class="primary-button" type="submit">Continuer <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-labelledby="benefits-title">
+      <div class="features-inner">
+        <div class="section-heading"><span class="eyebrow"><span class="eyebrow-line"></span> L’expérience RihlaCar</span><h2 id="benefits-title">Tout pour préparer votre départ</h2></div>
+        <div class="benefit-grid">
+          <article><span class="benefit-icon" aria-hidden="true">✦</span><h3>Des modèles précis</h3><p>Chaque voiture affichée vient du catalogue Car Images, avec son modèle 3D.</p></article>
+          <article><span class="benefit-icon" aria-hidden="true">◷</span><h3>Dates à votre rythme</h3><p>Indiquez votre départ et votre retour pour préparer votre demande.</p></article>
+          <article><span class="benefit-icon" aria-hidden="true">✓</span><h3>Un aperçu clair</h3><p>Retrouvez la voiture et les dates dans un récapitulatif simple.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="vehicles" aria-labelledby="vehicles-title">
+      <div class="features-inner">
+        <div class="section-heading">
+          <span class="eyebrow"><span class="eyebrow-line"></span> Notre sélection</span>
+          <h2 id="vehicles-title">Choisissez votre voiture</h2>
+          <p>Les modèles affichés proviennent de Car Images. Tournez le modèle 3D, puis préparez la réservation.</p>
+        </div>
+        <div class="feature-grid vehicle-grid" id="vehicle-grid"></div>
+      </div>
+    </section>
+    <section class="inspiration" aria-labelledby="inspiration-title">
+      <div class="features-inner">
+        <div class="section-heading"><span class="eyebrow"><span class="eyebrow-line"></span> Inspiration</span><h2 id="inspiration-title">À chaque envie, son trajet</h2><p>Quelques idées pour imaginer votre prochaine sortie.</p></div>
+        <div class="inspiration-grid">
+          <article class="trip-card">
+            <img src="assets/images/backgrounds/mountain-trip.jpg" alt="Paysage de montagnes et de vallée" loading="lazy">
+            <div><span>Nature</span><h3>Une escapade en montagne</h3><p>Prévoyez de l’espace pour vos bagages et profitez du paysage.</p></div>
+          </article>
+          <article class="trip-card">
+            <img src="assets/images/backgrounds/scenic-trip.jpg" alt="Route traversant un paysage rocheux" loading="lazy">
+            <div><span>Sur la route</span><h3>Un week-end sur les routes</h3><p>Préparez vos dates pour une découverte à votre rythme.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="steps" id="how-it-works" aria-labelledby="steps-title">
+      <div class="features-inner">
+        <div class="section-heading"><span class="eyebrow"><span class="eyebrow-line"></span> Votre réservation</span><h2 id="steps-title">Trois étapes simples</h2></div>
+        <ol class="steps-list">
+          <li><strong>Choisissez</strong><span>Sélectionnez une voiture du catalogue.</span></li>
+          <li><strong>Indiquez vos dates</strong><span>Précisez le début et la fin du séjour.</span></li>
+          <li><strong>Vérifiez</strong><span>Consultez le récapitulatif de votre demande.</span></li>
+        </ol>
+      </div>
+    </section>
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="features-inner faq-inner">
+        <div class="section-heading"><span class="eyebrow"><span class="eyebrow-line"></span> FAQ</span><h2 id="faq-title">Questions fréquentes</h2></div>
+        <div class="faq-list">
+          <details><summary>D’où viennent les voitures ?</summary><p>Les modèles proposés à la réservation sont ceux du catalogue Car Images : marque, modèle, année et vue 3D.</p></details>
+          <details><summary>Comment préparer ma réservation ?</summary><p>Choisissez une voiture et indiquez les dates de départ et de retour. Vous pourrez ensuite consulter le récapitulatif.</p></details>
+          <details><summary>La réservation est-elle confirmée ici ?</summary><p>Cette page présente une démonstration. Le récapitulatif ne transmet aucune demande et ne confirme aucune réservation.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <div class="dialog-heading"><h2 id="booking-title">Préparer une réservation</h2><button class="close-dialog" type="button" aria-label="Fermer">×</button></div>
+    <form id="booking-form">
+      <label>Voiture<select id="booking-vehicle" name="vehicle" required><option value="">Choisir une voiture</option></select></label>
+      <label>Date de départ<input type="date" id="booking-start" name="start" required></label>
+      <label>Date de retour<input type="date" id="booking-end" name="end" required></label>
+      <button class="primary-button" type="submit">Voir le récapitulatif</button>
+    </form>
+    <div class="booking-summary" id="booking-summary" hidden>
+      <h3>Récapitulatif</h3><p id="summary-text"></p>
+      <p class="demo-note">Aperçu de démonstration. Aucune réservation n’est envoyée.</p>
+      <button class="reserve-button" id="edit-booking" type="button">Modifier les dates</button>
+    </div>
+  </dialog>
+  <footer class="site-footer">
+    <div class="footer-inner"><a class="brand" href="index.html"><span class="brand-icon"><svg aria-hidden="true"><use href="#wheel"/></svg></span><span class="brand-text"><strong>RihlaCar</strong><small>LOCATION AUTO</small></span></a>
+      <nav aria-label="Navigation de pied de page"><a href="#vehicles">Véhicules</a><a href="#how-it-works">Comment ça marche</a><a href="#faq">FAQ</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

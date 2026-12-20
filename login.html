@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion | RihlaCar</title>
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/utils/sha256.js"></script>
+  <script src="js/utils/storage.js"></script>
+  <script src="js/config/config.js"></script>
+  <script src="js/auth/auth.js"></script>
+</head>
+<body class="auth-body">
+  <section class="auth-panel">
+    <div>
+      <div class="brand-lockup">RihlaCar · Location auto</div>
+      <h1>Entrez selon votre rôle</h1>
+      <p>L’administrateur gère le parc et les réservations. Le client accède à son compte et à ses propres demandes.</p>
+      <div class="role-note">
+        <span>Admin : tableau de bord, véhicules, clients, paiements</span>
+        <span>Client : compte personnel, sans accès à la gestion</span>
+      </div>
+    </div>
+  </section>
+  <main class="auth-card">
+    <form id="login-form">
+      <h2>Connexion</h2>
+      <p class="lede">Utilisez votre e-mail et votre mot de passe.</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <label>E-mail<input id="email" name="email" type="email" autocomplete="username" required></label>
+      <label>Mot de passe<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary-button" type="submit">Se connecter</button>
+      <div class="demo-accounts">
+        <p>Comptes de démonstration</p>
+        <button class="fill-button" type="button" data-fill="admin@rihlacar.com" data-password="Admin1234">Admin</button>
+        <button class="fill-button" type="button" data-fill="client@rihlacar.com" data-password="Client1234">Client</button>
+      </div>
+      <p class="switch">Pas encore de compte ? <a href="register.html">Créer un compte client</a></p>
+    </form>
+  </main>
+  <script src="js/auth/login.js"></script>
+</body>
+</html>

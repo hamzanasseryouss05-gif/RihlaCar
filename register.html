@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription | RihlaCar</title>
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/utils/sha256.js"></script>
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/validation.js"></script>
+  <script src="js/config/config.js"></script>
+  <script src="js/auth/auth.js"></script>
+</head>
+<body class="auth-body">
+  <section class="auth-panel">
+    <div>
+      <div class="brand-lockup">RihlaCar · Location auto</div>
+      <h1>Un compte client</h1>
+      <p>L’inscription crée uniquement un compte client. Le rôle administrateur ne peut pas être choisi ici.</p>
+    </div>
+  </section>
+  <main class="auth-card">
+    <form id="register-form">
+      <h2>Inscription</h2>
+      <p class="lede">Préparez vos réservations avec votre propre espace.</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <label>Nom<input name="name" type="text" autocomplete="name" required></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label>Téléphone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>Mot de passe<input name="password" type="password" autocomplete="new-password" required></label>
+      <label>Confirmer<input name="confirm" type="password" autocomplete="new-password" required></label>
+      <button class="primary-button" type="submit">Créer mon compte</button>
+      <p class="switch">Déjà inscrit ? <a href="login.html">Se connecter</a></p>
+    </form>
+  </main>
+  <script src="js/auth/register.js"></script>
+</body>
+</html>
