@@ -1,8 +1,16 @@
-const RihlaConfig = {
+// إعدادات الحسابات والصلاحيات. لا تغيّر الأسماء لأن الصفحات تعتمد عليها.
+
+var RihlaConfig = {
   storage: {
     users: 'rihlacar.users',
     session: 'rihlacar.session',
-    flash: 'rihlacar.flash'
+    flash: 'rihlacar.flash',
+    draft: 'rihlacar.draft',
+    cars: 'rihlacar.cars',
+    categories: 'rihlacar.categories',
+    agencies: 'rihlacar.agencies',
+    bookings: 'rihlacar.bookings',
+    payments: 'rihlacar.payments'
   },
   seedVersion: 1,
   roles: {
@@ -21,7 +29,11 @@ const RihlaConfig = {
       'agencies.manage',
       'categories.manage'
     ],
-    customer: ['site.view', 'account.view', 'bookings.own']
+    customer: [
+      'site.view',
+      'account.view',
+      'bookings.own'
+    ]
   },
   sections: {
     dashboard: 'admin.access',

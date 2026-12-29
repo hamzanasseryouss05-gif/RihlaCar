@@ -1,16 +1,23 @@
-const RihlaStorage = {
-  get(key, fallback) {
+// حفظ البيانات في المتصفح وقراءتها
+
+var RihlaStorage = {
+  get: function (key, fallback) {
     try {
-      const raw = localStorage.getItem(key);
-      return raw == null ? fallback : JSON.parse(raw);
-    } catch {
+      var raw = localStorage.getItem(key);
+      if (raw == null) {
+        return fallback;
+      }
+      return JSON.parse(raw);
+    } catch (error) {
       return fallback;
     }
   },
-  set(key, value) {
+
+  set: function (key, value) {
     localStorage.setItem(key, JSON.stringify(value));
   },
-  remove(key) {
+
+  remove: function (key) {
     localStorage.removeItem(key);
   }
 };

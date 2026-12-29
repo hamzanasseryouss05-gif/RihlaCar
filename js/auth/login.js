@@ -1,34 +1,41 @@
-(() => {
-  const user = RihlaAuth.session();
+// نموذج تسجيل الدخول
+
+(function () {
+  var user = RihlaAuth.session();
   if (user) {
-    const next = RihlaAuth.safeNext(new URLSearchParams(location.search).get('next'), user);
-    location.replace(next || RihlaAuth.homeFor(user));
+    var savedNext = new URLSearchParams(location.search).get('next');
+    var allowedNext = RihlaAuth.safeNext(savedNext, user);
+    location.replace(allowedNext || RihlaAuth.homeFor(user));
     return;
   }
 
-  const form = document.querySelector('#login-form');
-  const error = document.querySelector('#form-error');
-  const email = document.querySelector('#email');
-  const password = document.querySelector('#password');
+  var form = document.querySelector('#login-form');
+  var error = document.querySelector('#form-error');
+  var email = document.querySelector('#email');
+  var password = document.querySelector('#password');
 
-  document.querySelectorAll('[data-fill]').forEach((button) => {
-    button.addEventListener('click', () => {
-      email.value = button.dataset.fill;
-      password.value = button.dataset.password;
+  var fillButtons = document.querySelectorAll('[data-fill]');
+  for (var i = 0; i < fillButtons.length; i++) {
+    fillButtons[i].addEventListener('click', function () {
+      email.value = this.dataset.fill;
+      password.value = this.dataset.password;
       email.focus();
     });
-  });
+  }
 
-  form.addEventListener('submit', async (event) => {
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
     error.hidden = true;
-    const result = await RihlaAuth.login(email.value, password.value);
+
+    var result = await RihlaAuth.login(email.value, password.value);
     if (!result.ok) {
       error.textContent = result.error;
       error.hidden = false;
       return;
     }
-    const next = RihlaAuth.safeNext(new URLSearchParams(location.search).get('next'), result.user);
-    location.href = next || RihlaAuth.homeFor(result.user);
+
+    var next = new URLSearchParams(location.search).get('next');
+    var safePage = RihlaAuth.safeNext(next, result.user);
+    location.href = safePage || RihlaAuth.homeFor(result.user);
   });
 })();

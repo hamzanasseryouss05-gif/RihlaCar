@@ -1,17 +1,25 @@
-(() => {
-  const user = RihlaAuth.session();
+// نموذج إنشاء حساب زبون
+
+(function () {
+  var user = RihlaAuth.session();
   if (user) {
     location.replace(RihlaAuth.homeFor(user));
     return;
   }
 
-  const form = document.querySelector('#register-form');
-  const error = document.querySelector('#form-error');
+  var form = document.querySelector('#register-form');
+  var error = document.querySelector('#form-error');
 
-  form.addEventListener('submit', async (event) => {
+  function show(message) {
+    error.textContent = message;
+    error.hidden = false;
+  }
+
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
     error.hidden = true;
-    const data = {
+
+    var data = {
       name: form.name.value,
       email: form.email.value,
       phone: form.phone.value,
@@ -39,16 +47,11 @@
       return;
     }
 
-    const result = await RihlaAuth.register(data);
+    var result = await RihlaAuth.register(data);
     if (!result.ok) {
       show(result.error);
       return;
     }
     location.href = RihlaAuth.homeFor(result.user);
   });
-
-  function show(message) {
-    error.textContent = message;
-    error.hidden = false;
-  }
 })();

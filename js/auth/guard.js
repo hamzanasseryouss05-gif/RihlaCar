@@ -1,24 +1,36 @@
-(() => {
-  const script = document.currentScript;
-  const requirement = script?.dataset.require || 'admin';
-  const user = RihlaAuth.session();
-  const prefix = RihlaAuth.rootPrefix();
+// يمنع فتح الصفحة إذا لم يكن للمستخدم الصلاحية المناسبة
+
+(function () {
+  var script = document.currentScript;
+  var requirement = 'admin';
+  if (script && script.dataset.require) {
+    requirement = script.dataset.require;
+  }
+
+  var user = RihlaAuth.session();
+  var prefix = RihlaAuth.rootPrefix();
 
   if (!user) {
-    const next = encodeURIComponent(RihlaAuth.appPath());
-    location.replace(`${prefix}login.html?next=${next}`);
+    var next = encodeURIComponent(RihlaAuth.appPath());
+    location.replace(prefix + 'login.html?next=' + next);
     return;
   }
 
-  const section = RihlaAuth.sectionFromPath(RihlaAuth.appPath());
-  const permission = section
-    ? RihlaConfig.sections[section]
-    : (requirement === 'admin' ? 'admin.access' : 'account.view');
+  var section = RihlaAuth.sectionFromPath(RihlaAuth.appPath());
+  var permission = 'account.view';
+  if (section) {
+    permission = RihlaConfig.sections[section];
+  } else if (requirement === 'admin') {
+    permission = 'admin.access';
+  }
+
   if (!RihlaAuth.can(permission, user)) {
     RihlaAuth.setFlash('Cette page est réservée à l’administrateur.');
-    const fallback = RihlaAuth.can('account.view', user) && RihlaAuth.appPath() !== 'pages/account.html'
-      ? `${prefix}pages/account.html`
-      : `${prefix}index.html`;
+    var fallback = prefix + 'index.html';
+    var canOpenAccount = RihlaAuth.can('account.view', user) && RihlaAuth.appPath() !== 'pages/account.html';
+    if (canOpenAccount) {
+      fallback = prefix + 'pages/account.html';
+    }
     location.replace(fallback);
     return;
   }
